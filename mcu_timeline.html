@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stark Industries | Timeline</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --theme-color: #e62429;
+            --bg-color: #1a1a1a;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: background-color 0.5s ease;
+        }
+
+        .timeline-container {
+            width: 80%;
+            max-width: 1000px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 5rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .era-label {
+            font-size: 1.5rem;
+            color: var(--theme-color);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        /* The Slider */
+        .slider-wrapper {
+            position: relative;
+            margin: 3rem 0;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 30px;
+            height: 30px;
+            background: var(--theme-color);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 20px var(--theme-color);
+            transition: background 0.3s, box-shadow 0.3s, transform 0.2s;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        /* Content Display */
+        .content-display {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            perspective: 1000px;
+        }
+
+        .suit-visual {
+            width: 300px;
+            height: 400px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid var(--theme-color);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: rgba(255, 255, 255, 0.1);
+            position: relative;
+            transition: all 0.5s ease;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            /* Important for containing image */
+        }
+
+        .suit-visual::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, var(--theme-color));
+            opacity: 0.1;
+            border-radius: 18px;
+            pointer-events: none;
+        }
+
+        .info-panel {
+            text-align: left;
+            max-width: 400px;
+            opacity: 0;
+            transform: translateX(50px);
+            animation: slideIn 0.5s forwards;
+        }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .info-panel h2 {
+            font-size: 2.5rem;
+            margin: 0 0 1rem 0;
+            color: white;
+        }
+
+        .info-panel p {
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        .year-marker {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.2rem;
+            color: #fff;
+            opacity: 0.5;
+        }
+
+        .back-nav {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            color: white;
+            text-decoration: none;
+            opacity: 0.5;
+        }
+
+        /* Dynamic Background Overlay */
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+            z-index: 1;
+            transition: background-image 0.5s ease;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-overlay" id="bgOverlay"></div>
+    <a href="welcome.html" class="back-nav">← DASHBOARD</a>
+
+    <div class="timeline-container">
+        <h1 id="yearDisplay">2008</h1>
+        <span class="era-label" id="eraLabel">THE BEGINNING</span>
+
+        <div class="slider-wrapper">
+            <input type="range" min="0" max="4" value="0" step="1" id="timelineSlider">
+            <div class="year-marker" style="left: 0%">2008</div>
+            <div class="year-marker" style="left: 25%">2012</div>
+            <div class="year-marker" style="left: 50%">2015</div>
+            <div class="year-marker" style="left: 75%">2018</div>
+            <div class="year-marker" style="left: 100%">2023</div>
+        </div>
+
+        <div class="content-display">
+            <div class="suit-visual" id="suitVisual">
+                <!-- Image inserted by JS -->
+            </div>
+            <div class="info-panel" id="infoPanel">
+                <h2 id="movieTitle">Iron Man</h2>
+                <p id="description">Tony Stark escapes captivity and builds the MK-3 armor. The first step into a larger
+                    universe.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const timelineData = [
+            {
+                year: 2008,
+                era: "THE BEGINNING",
+                movie: "Iron Man",
+                suit: "MK-3",
+                img: "ironman_mk3.png",
+                desc: "Tony Stark escapes captivity and builds the refined MK-3 armor. Gold-titanium alloy solves the icing problem. The world learns that Iron Man is born.",
+                theme: "#b8860b", // Gold
+                bg: "#1a1500"
+            },
+            {
+                year: 2012,
+                era: "THE AVENGERS",
+                movie: "The Avengers",
+                suit: "MK-7",
+                img: "ironman_mk3.png", // Classic Aesthetic
+                desc: "New York is under attack. The MK-7 features advanced rapid deployment pods and laser-guided micro-missiles. Stark proves he's the guy to make the sacrifice play.",
+                theme: "#e62429", // Red
+                bg: "#1a0505"
+            },
+            {
+                year: 2015,
+                era: "AGE OF ULTRON",
+                movie: "Age of Ultron",
+                suit: "MK-43",
+                img: "ironman_poster.png", // Tony Stark / Unmasked feel for the AI conflict
+                desc: "Dealing with the fallout of AI experimentation. Stark deploys the MK-43 and later the massive MK-44 'Hulkbuster' to contain the Hulk.",
+                theme: "#3a506b", // Steel Blue/Silver hints
+                bg: "#0a111a"
+            },
+            {
+                year: 2018,
+                era: "INFINITY WAR",
+                movie: "Infinity War",
+                suit: "MK-50",
+                img: "ironman_main.png", // Nanotech era begins
+                desc: "Bleeding Edge Nano-Tech. The suit rests within the arc reactor itself, allowing for instant formation of shields, blades, and thrusters.",
+                theme: "#00f2ff", // Arc Blue
+                bg: "#001a1a"
+            },
+            {
+                year: 2023,
+                era: "ENDGAME",
+                movie: "Avengers: Endgame",
+                suit: "MK-85",
+                img: "ironman_main.png", // The Pinnacle
+                desc: "The final iteration. Combining nano-tech flexibility with the classic muscular design. Capable of wielding the power of all six Infinity Stones.",
+                theme: "#7000af", // Power Stone Purple / Cosmic
+                bg: "#12001a"
+            }
+        ];
+
+        const slider = document.getElementById('timelineSlider');
+        const yearDisplay = document.getElementById('yearDisplay');
+        const eraLabel = document.getElementById('eraLabel');
+        const suitVisual = document.getElementById('suitVisual');
+        const movieTitle = document.getElementById('movieTitle');
+        const description = document.getElementById('description');
+        const root = document.documentElement;
+        const infoPanel = document.getElementById('infoPanel');
+
+        // Function to update visual content
+        function updateTimeline(index) {
+            const data = timelineData[index];
+
+            // Text Updates
+            yearDisplay.innerText = data.year;
+            eraLabel.innerText = data.era;
+            movieTitle.innerText = data.movie;
+            description.innerText = data.desc;
+
+            // Image Update
+            suitVisual.innerHTML = `<img src="${data.img}" alt="${data.suit}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 18px;">`;
+            suitVisual.style.borderColor = data.theme;
+            suitVisual.style.boxShadow = `0 0 50px ${data.theme}40`;
+
+            // Theme Updates
+            root.style.setProperty('--theme-color', data.theme);
+            root.style.setProperty('--bg-color', data.bg);
+
+            // Animation Reset
+            infoPanel.style.animation = 'none';
+            infoPanel.offsetHeight; /* trigger reflow */
+            infoPanel.style.animation = 'slideIn 0.5s forwards';
+        }
+
+        // Initialize with 0
+        updateTimeline(0);
+
+        slider.addEventListener('input', (e) => {
+            updateTimeline(e.target.value);
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stark Industries | Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            background: #0a0a0a;
+            color: #fff;
+            font-family: 'Outfit', sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-image:
+                linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url('ironman_main.png');
+            /* Fallback image */
+            background-size: cover;
+            background-position: center;
+        }
+
+        h1 {
+            font-size: 4rem;
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+            text-shadow: 0 0 20px rgba(0, 242, 255, 0.5);
+            animation: fadeIn 1s ease-out;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1200px;
+            width: 90%;
+            perspective: 1000px;
+        }
+
+        .module-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .module-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--hover-color);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--hover-color);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .module-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .module-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        h2 {
+            margin: 0;
+            font-size: 2rem;
+            color: #fff;
+        }
+
+        p {
+            color: #aaa;
+            margin-top: 1rem;
+        }
+
+        .versions {
+            --hover-color: #e62429;
+        }
+
+        /* Marvel Red */
+        .timeline {
+            --hover-color: #00f2ff;
+        }
+
+        /* Arc Blue */
+
+        .back-btn {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            color: #aaa;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a href="login.html" class="back-btn">Log Out</a>
+
+    <h1>Welcome Back, Sir</h1>
+
+    <div class="dashboard-grid">
+        <!-- Versions Module -->
+        <div class="module-card versions" onclick="window.location.href='index.html'">
+            <span class="module-icon">🛡️</span>
+            <h2>ARMOR WARS</h2>
+            <p>Access the Hall of Armor. Analyze technical specifications of MK series suits.</p>
+        </div>
+
+        <!-- MCU Connection Module -->
+        <div class="module-card timeline" onclick="window.location.href='mcu_timeline.html'">
+            <span class="module-icon">⏳</span>
+            <h2>TIME HEIST</h2>
+            <p>Interactive MCU Timeline. Track evolution through the years.</p>
+        </div>
+    </div>
+
+</body>
+
+</html>

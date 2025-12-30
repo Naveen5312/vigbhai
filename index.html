@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stark Industries | Mark LXXXV Analysis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="loader-overlay" id="loader">
+        <div class="arc-reactor-loader"></div>
+        <div class="loading-text">INITIALIZING JARVIS...</div>
+    </div>
+
+    <nav>
+        <div class="logo">STARK<span style="color:var(--brand-blue)">.OS</span></div>
+        <div class="nav-links">
+            <a href="#hero">OVERVIEW</a>
+            <a href="#specs">SYSTEMS</a>
+            <a href="#legacy">LEGACY</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section with 3D Parallax -->
+        <section id="hero" class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">INVINCIBLE</h1>
+                <h2 class="hero-subtitle">IRON MAN MK-LXXXV</h2>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="label">DURABILITY</span>
+                        <div class="bar">
+                            <div class="fill" style="width: 98%"></div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">ENERGY OUTPUT</span>
+                        <div class="bar">
+                            <div class="fill" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">SPEED</span>
+                        <div class="bar">
+                            <div class="fill" style="width: 95%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual" id="heroVisual">
+                <div class="holo-ring ring-1"></div>
+                <div class="holo-ring ring-2"></div>
+                <div class="holo-ring ring-3"></div>
+                <img src="ironman_main.png" alt="Iron Man" class="hero-img" id="heroImg">
+                <div class="scan-line"></div>
+            </div>
+        </section>
+
+        <!-- Dynamic Part-Wise Analysis (Scroll triggered) -->
+        <section id="specs" class="specs-section">
+            <h2 class="section-heading" data-text="SYSTEM BREAKDOWN">SYSTEM BREAKDOWN</h2>
+
+            <div class="parts-container">
+
+                <!-- Helmet -->
+                <div class="part-card left" data-aos="fade-right">
+                    <div class="part-visual">
+                        <div class="icon">HEAD</div>
+                    </div>
+                    <div class="part-info">
+                        <h3>Nano-HUD Helmet</h3>
+                        <p>Neurological interface allowing direct control over suit functions. Features real-time
+                            battlefield analysis, threat detection, and multi-spectrum vision.</p>
+                        <ul class="specs-list">
+                            <li>Heads-up Display v85.0</li>
+                            <li>Comms Integration</li>
+                            <li>Mind Stone Shielding</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Arc Reactor -->
+                <div class="part-card right" data-aos="fade-left">
+                    <div class="part-info">
+                        <h3>RT-Node Core</h3>
+                        <p>The heart of the suit. This hexagonal nano-particle housing generates 12GJ/s to power the
+                            heavy energy shielding and repulsor nodes.</p>
+                        <ul class="specs-list">
+                            <li>clean-energy output</li>
+                            <li>Unibeam Projector</li>
+                            <li>Nano-storage unit</li>
+                        </ul>
+                    </div>
+                    <div class="part-visual">
+                        <div class="icon">CORE</div>
+                    </div>
+                </div>
+
+                <!-- Repulsors / Arms -->
+                <div class="part-card left" data-aos="fade-right">
+                    <div class="part-visual">
+                        <div class="icon">ARMS</div>
+                    </div>
+                    <div class="part-info">
+                        <h3>Repulsor Nodes</h3>
+                        <p>Primary flight stabilizers and offensive weaponry. The MK-85 utilizes refocusing crystals to
+                            create "Lightning" refocuser blasts.</p>
+                        <ul class="specs-list">
+                            <li>Variable Impact Settings</li>
+                            <li>Flight Stabilization</li>
+                            <li>Energy Blade Deployment</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Legs / Thrusters -->
+                <div class="part-card right" data-aos="fade-left">
+                    <div class="part-info">
+                        <h3>Neu-Thrusters</h3>
+                        <p>Mach-10 capable flight system. Deploys auxiliary nano-wings for deep space travel and
+                            high-speed evasive maneuvering.</p>
+                        <ul class="specs-list">
+                            <li>Zero-G Maneuverability</li>
+                            <li>Supersonic Capability</li>
+                            <li>Magnetic Locking</li>
+                        </ul>
+                    </div>
+                    <div class="part-visual">
+                        <div class="icon">LEGS</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
